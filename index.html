@@ -55,19 +55,20 @@
 
 
                     
-    <form class="grid">
+    <form class="grid" id="rechercheActivite">
         <div class="g-col-9">
             <label for="exampleFormControlInput" class="form-label mb-2"><h4 class="">Rechercher une activité</h4></label>
-            <input type="text" class="form-control" id="exampleFormControlInput" placeholder="rechercher...">
+            <input type="text" class="form-control" id="exampleFormControlInput" name="activiteRecherche" placeholder="rechercher...">
         </div>
 
         <div class="g-col-3">
             <label for="theme" class="form-label">Thème</label>
-            <select class="form-control form-control-sm" id="theme">
-                <option>Open this select menu</option>
-                <option value="1">One</option>
-                <option value="2">Two</option>
-                <option value="3">Three</option>
+            <select class="form-control form-control-sm" name="themeRecherche" id="theme">
+                <option value="notSelected">Sélectionner un thème</option>
+                <option value="jeu">Jeu</option>
+                <option value="apprentissage">Apprentissage</option>
+                <option value="exercice">Exercice</option>
+                <option value="autre">Autre</option>
             </select>
         </div>
         <div class="g-col-1">
@@ -80,6 +81,7 @@
     
     <div class="row g-5" id="activites">
 
+      
     
     </div>
 
@@ -93,11 +95,11 @@
           </div>
         <form class="row g-3" id="formAjoutActivite">
   <div class="col-md-6">
-    <label for="titre" class="form-label">Titre</label>
+    <label for="titre" class="form-label">Titre *</label>
     <input type="text" class="form-control" name="titre">
   </div>
   <div class="col-md-6">
-    <label for="theme" class="form-label">Thème</label>
+    <label for="theme" class="form-label">Thème *</label>
     <select class="form-control form-control-sm" name="theme">
         <option value="notSelected">Sélectionner un thème</option>
         <option value="jeu">Jeu</option>
@@ -111,11 +113,11 @@
     <input type="text" class="form-control" name="objectifs">
   </div>
   <div class="col-12">
-    <label for="duree" class="form-label">Durée</label>
+    <label for="duree" class="form-label">Durée *</label>
     <input type="text" class="form-control" name="duree">
   </div>
   <div class="col-md-6">
-    <label for="description" class="form-label">Description</label>
+    <label for="description" class="form-label">Description *</label>
     <textarea class="form-control" name="description"></textarea>
   </div>
 

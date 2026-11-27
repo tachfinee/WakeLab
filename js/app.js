@@ -27,7 +27,7 @@ async function afficherActivites() {
 
     activites.forEach(activite => {
 
-
+      console.log("div ok")
 
     activitesCards.appendChild(activiteCard(activite))
     activitesCards.appendChild(modifierActiviteCard(activite))
@@ -39,7 +39,49 @@ async function afficherActivites() {
     console.log(activites)
 }
 
+const chargerActivitesRecherche = async (recherche,theme) => {
+  try {
+    const response = await api.get(`/activites?theme=${theme}&recherche=${recherche}`);
+    // console.log(response.data);
+    
+    return response.data;
+  } catch (error) {
+    console.error(error.response?.data?.message ?? "API inaccessible");
+    return [];
+  }
+};
 
+rechercheActivite = document.getElementById("rechercheActivite")
+
+async function afficherActivitesRecherche(){
+
+rechercheActivite.addEventListener("submit",async (event)=>{
+  event.preventDefault()
+
+  let activites = await chargerActivitesRecherche(event.currentTarget.activiteRecherche.value,event.currentTarget.themeRecherche.value);
+
+
+  activitesCards.textContent=''
+
+
+  
+      activites.forEach(activite => {
+
+
+
+    activitesCards.appendChild(activiteCard(activite))
+    activitesCards.appendChild(modifierActiviteCard(activite))
+    
+
+    });
+
+
+  console.log(activites)
+})
+
+}
+
+afficherActivitesRecherche()
 
 function eventSupprimer(){
 
@@ -180,7 +222,7 @@ function activiteCard(activite){
     
     div7.textContent=`Thème : ${activite.theme}`
     div8.textContent=`Durée : ${activite.duree} min`
-    div9.textContent=`Auteur : ${activite.auteur} | id : ${activite.id}`
+    div9.textContent=`Auteur : ${activite.auteur}`
     div11.textContent="Modifier"
     div12.textContent="Supprimer"
 
@@ -242,6 +284,7 @@ function modifierActiviteCard(activite){
   select.setAttribute("class","form-control form-control-sm")
   select.setAttribute("name","theme")
   const div7 = document.createElement("option")
+  div7.setAttribute("value","notSelected")
   div7.textContent="Sélectionner un thème"
   const div8 = document.createElement("option")
   div8.setAttribute("value","jeu")
@@ -275,7 +318,7 @@ function modifierActiviteCard(activite){
   const div16 = document.createElement("label")
   div16.setAttribute("for","duree")
   div16.setAttribute("class","form-label")
-  div16.textContent="Durée"
+  div16.textContent="Durée *"
   const div17 = document.createElement("input")
   div17.setAttribute("type","text")
   div17.setAttribute("class","form-control")
@@ -479,4 +522,28 @@ enregistrerUser()
 
 // console.log(window.localStorage.getItem('chat'))
 
+// par1=document.createElement("p")
+// par1.setAttribute("class","activiteC")
+// par1.textContent="hello1"
+// par2=document.createElement("p")
+// par2.setAttribute("class","activiteC")
+// par2.textContent="hello2"
+// par3=document.createElement("p")
+// par3.setAttribute("class","activiteC")
+// par3.textContent="hello3"
+
+// document.body.append(par1,par2,par3)
+
+
+// let hello= document.querySelector("#hello")
+
+// activitesCards.removeChild(hello)
+
+
+// alert(activitesCards)
+// alert(childActivites.length)
+//  childActivites.forEach((childActivite)=>{
+//     // activitesCards.remove(childActivite)
+//     alert("ok")
+//  })
 
