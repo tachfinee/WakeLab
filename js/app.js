@@ -128,7 +128,7 @@ function eventModifier(form,id){
       
       validation(event,"errDivModifier",id)
       modifierActivite(event,id)
-      alert("acitivté modifié avec succes")
+      
 
       
   })
@@ -383,7 +383,7 @@ async function ajouterActivite(event){
   
   }
 
-  alert("activité ajouté avec succes")
+  
   let addActivite = await api.post("/activites", activite)
 
   
