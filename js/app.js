@@ -126,8 +126,10 @@ function eventModifier(form,id){
 
       event.preventDefault()
       
-      validation(event,"errDivModifier",id)
-      modifierActivite(event,id)
+      if(validation(event,"errDivModifier",id)){
+        modifierActivite(event,id)
+      }
+      
       
 
       
@@ -403,12 +405,10 @@ let formAjoutActivite=document.getElementById("formAjoutActivite")
 formAjoutActivite.addEventListener('submit',(event)=>{
   event.preventDefault()
   
-  validation(event,"errDiv")
-  ajouterActivite(event)
-  // if(validation(event,"errDiv")){
-  //     ajouterActivite(event)
 
-  // }
+  if(validation(event,"errDiv")){
+  ajouterActivite(event)
+}
   
 })
 
@@ -429,6 +429,7 @@ function validation(event,div){
     }
     if(div == "errDivModifier"){
     }
+    return true
     }catch(error){
 
     if(div == "errDiv"){
@@ -438,8 +439,7 @@ function validation(event,div){
       alert(error.message)
     }
 
-    // formAjoutActivite.prepend(errDiv)
-    // alert(error.message)
+    return false
 
   }
   
